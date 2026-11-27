@@ -41,23 +41,36 @@
 
       alert(`You picked paper. Computer picked ${computerMove}.${result}`);">Paper</button>
   <button onclick="
-     console.log(pickComputerMove());
-
-
-    let result = '';
-
-    if (computerMove === 'rock'){ result='You lose.';}
-      else if (computerMove ==='paper') {
-        result='You win.';
-      }
-      else if (computerMove ==='scissors') {
-        result ='You tie.';
-      }
-
-      alert(`You picked scissors. Computer picked ${computerMove}.${result}`);">Scissors</button>
+  playGame('scissors');
+     ">Scissors</button>
 
   <script>
-    let computerMove = '';
+
+    function playGame(playerMove) {
+      const computerMove = pickComputerMove()
+
+
+
+      let result = '';
+
+
+      if (playerMove === 'scissors') {
+        if (computerMove === 'rock') { result = 'You lose.'; }
+        else if (computerMove === 'paper') {
+          result = 'You win.';
+        }
+        else if (computerMove === 'scissors') {
+          result = 'You tie.';
+        }
+
+      } else if (playerMove === 'paper') {
+
+      }
+
+      alert(`You picked $ {playerMove}. Computer picked ${computerMove}.${result}`);
+
+    }
+
 
 
     function pickComputerMove() {
